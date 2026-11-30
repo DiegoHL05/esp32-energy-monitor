@@ -15,7 +15,7 @@ I wanted to test electrical engineering with my own hands before studying it, an
 | Calibration error vs the reference (9.85 A iron) | **+0.5%** (9.90 A measured), down from +320% on the first run |
 | Calibration factor | 31.6 (the clamp is rated 30, a 5% difference) |
 | 3 passes through the clamp vs 1 | ratio 2.82 (3 expected) |
-| Smallest load I can see | about 25 W with 3 passes (noise floor 0.019 V) |
+| Smallest load I can see | about 25 W with 3 passes on laptop USB; 50 W threshold on the phone charger (see below) |
 | TV energy per day (3-day average) | ___ kWh |
 | TV hours on per day | ___ h |
 | TV power while on vs 135 W rating plate | ___ W (___%) |
@@ -55,6 +55,8 @@ I had no power meter, so I made my own reference. A clothes iron is a plain heat
 3. **Small loads:** passing the wire through the clamp 3 times triples the signal. I measured a ratio of 2.82, slightly under 3 because the ESP32 reads low near the top of its input range.
 
 **Limits:** the iron's resistance was measured cold (a hot element has higher resistance), and 127 V is the nominal voltage, not measured. The reference itself is probably accurate to a few percent.
+
+**Noise on the phone charger:** I calibrated with the ESP32 powered from my laptop, where the noise floor was 0.019 V. For the 3-day log it ran from a phone charger, and with the TV off the readings sat at about 15–20 W instead of 0: the charger adds electrical noise. The TV draws about 110 W when on, so in the analysis I count only readings above 50 W as "on". This also stops the noise adding about 0.4 kWh a day to the energy total. I also removed the 2 hours of fault readings from P-10 (Vrms above 1.0) and kept them in the `Test` tab as evidence.
 
 ## What went wrong and what I learned
 
