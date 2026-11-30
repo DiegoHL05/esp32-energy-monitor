@@ -1,0 +1,4 @@
+appliance,method,measured_value,unit,reference_current_A,notes
+Clothes iron (foldable),multimeter resistance across the plug pins (cold),12.9,ohm,9.85,I = 127 V / 12.9 ohm; heating element; used for calibration (Step 4.5)
+Hisense 50H6E1 LED TV,rating plate,135,W,1.06,plate states 120 V ~60 Hz 135 W; 135 W / 127 V; logged for 3 days (Step 6)
+Mains supply,nominal value (not measured),127,V,,Mexican household voltage used for P = I x 127
