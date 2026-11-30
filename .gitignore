@@ -1,0 +1,9 @@
+# Wi-Fi password and Google Script URL: never commit
+secrets.h
+
+# Windows / OneDrive files
+desktop.ini
+Thumbs.db
+
+# files waiting to be deleted
+_to_delete/
