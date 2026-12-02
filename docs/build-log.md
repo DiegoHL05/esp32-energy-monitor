@@ -14,7 +14,7 @@ Method for every session: **predict → build → measure → compare → record
 | [S06](#s06--step-41-43-sheet--monitor) | 4.1–4.3 · Sheet + monitor | 27 Nov | HTTP 200, a row every 10 s | – |
 | [S07](#s07--step-44-46-noise--calibration) | 4.4–4.6 · Noise + calibration | 27–28 Nov | +320% → **+0.5%**, 3-pass ratio 2.82 | P-07, P-08 |
 | [S08](#s08--step-5-oled) | 5 · OLED | 28 Nov | Found at 0x3C, 0.47 A / 60 W | P-09 |
-| [S09](#s09--step-6-tv-log) | 6 · TV log | 28 Nov – ___ | ___ kWh/day vs 135 W plate | P-10 |
+| [S09](#s09--step-6-tv-log) | 6 · TV log | 28 Nov – 1 Dec | 0.195 kWh/day vs 135 W plate | P-10 |
 
 ---
 
@@ -286,7 +286,7 @@ All photos: [`media/step-4-calibrate-log`](../media/step-4-calibrate-log)
 
 ## S09 · Step 6: TV log
 
-**Dates:** 28/11/26 – ___ · **Groups:** Red, Blue, Purple, Grey
+**Dates:** 28/11/26 – 01/12/26 · **Groups:** Red, Blue, Purple, Grey
 
 **Goal:** 3 days of TV data, compared with the 135 W rating plate.
 
@@ -295,19 +295,19 @@ All photos: [`media/step-4-calibrate-log`](../media/step-4-calibrate-log)
 - 0 W when it's off (standby is about 1 W, too small to see).
 
 **Measurements**
-- Average while on: ___ W.
-- Hours on per day: ___.
+- Average while on: 108.4 W.
+- Hours on per day: 1.80 h.
 - kWh per day:
 
 | Day | kWh |
 |---|---|
-| 28/11/26 | ___ |
-| 29/11/26 | ___ |
-| 30/11/26 | ___ |
-| 01/12/26 | ___ |
+| 28/11/26 | 0.4139 |
+| 29/11/26 | 0.1962 |
+| 30/11/26 | 0 |
+| 01/12/26 | 0 |
 
 **Comparisons**
-- ___ W measured vs 135 W plate = ___%.
+- 108.4 W measured vs 135 W plate = -19.7%.
 - Possible reasons:
   - The plate is a maximum rating.
   - P = I × 127 is apparent power, which is higher than real power for a TV's electronic power supply (power factor below 1).
@@ -316,7 +316,7 @@ All photos: [`media/step-4-calibrate-log`](../media/step-4-calibrate-log)
 
 **Learned:** a reading that never changes is a fault, not a measurement.
 
-**Commit:** `Step 6: 3 days of TV data, ___% vs rating plate (closes P-10)` · **Sketch:** [`07_monitor`](../firmware/07_monitor/07_monitor.ino) with `TURNS = 3`
+**Commit:** `Step 6: 3 days of TV data, -19.7% vs rating plate (closes P-10)` · **Sketch:** [`07_monitor`](../firmware/07_monitor/07_monitor.ino) with `TURNS = 3`
 
 ![Step 6 diagram](../media/step-6-tv-log/step6-diagram.png)
 ![TV rating plate](../media/step-6-tv-log/6.1-tv-rating-plate-135w.jpg)
@@ -331,7 +331,7 @@ All photos: [`media/step-4-calibrate-log`](../media/step-4-calibrate-log)
 - **Measured:**
   - Calibrated to **+0.5%** against an independent reference (the iron, 9.85 A).
   - 3-pass ratio 2.82.
-  - TV: ___ kWh/day, ___% vs its rating plate.
+  - TV: 0.195 kWh/day, -19.7% vs its rating plate.
 - **Three things I learned:**
   1. **Check against something independent (P-07).** A 320% error was hidden by a noise value that was too high. Checking the raw wave against the iron showed the hardware was fine and the calibration wasn't.
   2. **Direction matters (P-08).** Current through the clamp adds up only if every pass goes the same way. A figure-8 cancels itself.

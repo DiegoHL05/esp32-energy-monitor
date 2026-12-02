@@ -1,6 +1,6 @@
 # ESP32 Home Energy Monitor
 
-A clip-on monitor that measures how much current a home appliance draws, without opening any outlet or appliance. Calibrated to **+0.5%** against a measured reference, it logged a TV for 3 days: **___ kWh per day**.
+A clip-on monitor that measures how much current a home appliance draws, without opening any outlet or appliance. Calibrated to **+0.5%** against a measured reference, it logged a TV for 3 days: **0.195 kWh per day**.
 
 ![The monitor installed at the TV](media/step-6-tv-log/6.2-setup.jpg)
 
@@ -16,10 +16,10 @@ I wanted to test electrical engineering with my own hands before studying it, an
 | Calibration factor | 31.6 (the clamp is rated 30, a 5% difference) |
 | 3 passes through the clamp vs 1 | ratio 2.82 (3 expected) |
 | Smallest load I can see | about 25 W with 3 passes on laptop USB; 50 W threshold on the phone charger (see below) |
-| TV energy per day (3-day average) | ___ kWh |
-| TV hours on per day | ___ h |
-| TV power while on vs 135 W rating plate | ___ W (___%) |
-| Estimated monthly cost of the TV | ___ MXN (___ kWh/day × 30 × 1.01 MXN/kWh, my CFE bill) |
+| TV energy per day (3-day average) | 0.195 kWh |
+| TV hours on per day | 1.80 h |
+| TV power while on vs 135 W rating plate | 108.4 W (-19.7%) |
+| Estimated monthly cost of the TV | 5.91 MXN (0.195 kWh/day × 30 × 1.01 MXN/kWh, my CFE bill) |
 
 ![TV power over one day](analysis/tv-day.png)
 ![TV energy per day](analysis/tv-per-day.png)
@@ -65,7 +65,7 @@ Eleven problems are logged as [Issues](../../issues) and in the [build log](docs
 - **The reading was 320% too high (P-07).** 41.5 A from a 9.85 A iron. A noise value set too high (0.198 V) was hiding the real cause. Checking the raw waveform showed the hardware was fine; measuring the noise properly (0.019 V) and calibrating from heating-only readings fixed it. *Lesson: check a result against something independent.*
 - **3 passes read the same as 1 (P-08).** I had looped the wire in a figure-8, so current went through the clamp both ways and cancelled. Winding it like a spool fixed it. *Lesson: direction matters.*
 - **A constant 14.5 A, TV on or off (P-10).** The clamp's plug had pulled out of its jack, leaving the input unconnected. *Lesson: a reading that never changes is a fault, not a measurement.*
-- **The TV vs its label.** ___ (my measured W vs 135 W). My P = I × 127 is apparent power, and a TV's electronic power supply draws current in pulses (power factor below 1), so ___.
+- **The TV vs its label.** I measured about 108 W while it was on, 20% below the 135 W on its rating plate. My P = I × 127 is apparent power, and a TV's electronic power supply draws current in pulses (power factor below 1), so some of that gap is expected: real power is lower than apparent power.
 
 ## Bill of materials
 
